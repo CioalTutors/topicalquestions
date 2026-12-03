@@ -2158,8 +2158,10 @@ function renderQuestionsList(questions) {
     listContainer.innerHTML = "";
 
     const isTopical = appState.mode === "topical";
+    const startOffset = ((appState.currentPage || 1) - 1) * (appState.perPage || 15);
 
-    questions.forEach(q => {
+    questions.forEach((q, idx) => {
+        const appQNum = startOffset + idx + 1;
         const isInTest = appState.testPaperQuestions.some(t => t.id === q.id);
 
         const card = document.createElement("div");
@@ -2180,7 +2182,7 @@ function renderQuestionsList(questions) {
                     </button>
                     <div style="display:flex; align-items:center; gap:0.5rem;">
                         ${q.is_mc ? '<span class="topical-mcq-tag">📝 Multiple Choice</span>' : '<span class="topical-theory-tag">📄 Structured / Theory</span>'}
-                        <span style="font-size:0.78rem; color:#64748b; font-weight:600;">Q${q.q_num}</span>
+                        <span style="font-size:0.78rem; color:#64748b; font-weight:600;">Paper Q${q.q_num}</span>
                     </div>
                 </div>
                 <div class="topical-answer-panel" id="topical_ans_${q.id}" style="display:none;">
@@ -2237,6 +2239,7 @@ function renderQuestionsList(questions) {
         card.innerHTML = `
             <div class="question-header">
                 <div class="question-meta">
+                    <span class="meta-pill pill-app-qnum" title="Question ${appQNum} in current list">Question ${appQNum}</span>
                     <span class="meta-pill pill-chapter">${q.chapter_name.split(":")[0]}</span>
                     <span class="meta-pill pill-source">${paperInfo} • Q${q.q_num}</span>
                     <span class="meta-pill pill-tier">${q.tier}</span>
